@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "11861435146",
+    "project_id": "ramon-6330b",
+    "storage_bucket": "ramon-6330b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:11861435146:android:3f99f9ed85d374bb7f90f3",
+        "android_client_info": {
+          "package_name": "AndroidManifest.xml"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9TX0No2zv1Pw3pEUr8sBJOzV_R7wYkIo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

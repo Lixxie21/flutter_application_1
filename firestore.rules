@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Función para verificar autenticación
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Función para obtener el email del usuario
+    function userEmail() {
+      return request.auth.token.email;
+    }
+    
+    // Función para verificar si un usuario puede acceder a una nota
+    function canAccessNote(noteId) {
+      return isAuthenticated() && (
+        // El usuario es el propietario
+        resource.data.userId == request.auth.uid ||
+        // La nota no es privada
+        resource.data.isPrivate == false ||
+        // El usuario está en la lista de compartidos
+        request.auth.token.email in resource.data.sharedWith
+      );
+    }
+    
+    // Reglas para usuarios
+    match /users/{userId} {
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+      
+      // Reglas para notas
+      match /notes/{noteId} {
+        // Crear nota
+        allow create: if isAuthenticated() && 
+          request.auth.uid == userId &&
+          request.resource.data.userId == userId;
+        
+        // Leer nota
+        allow read: if canAccessNote(noteId);
+        
+        // Actualizar nota
+        allow update: if isAuthenticated() && 
+          request.auth.uid == userId ||
+          request.auth.token.email in resource.data.sharedWith;
+        
+        // Eliminar nota
+        allow delete: if isAuthenticated() && request.auth.uid == userId;
+      }
+    }
+  }
+}
